@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import './index.css'
+import Help from './Help'
 
 function App() {
   const [bodies, setBodies] = useState([])
+  const [view, setView] = useState('home')
   const [loading, setLoading] = useState(true)
   const [selectedBody, setSelectedBody] = useState(null)
   const [showForm, setShowForm] = useState(false)
@@ -59,28 +61,38 @@ function App() {
       </div>
 
       <nav>
-        <div className="logo">NEBULA EXPLORER</div>
-        <button onClick={() => setShowForm(true)}>Log Discovery</button>
+        <div className="logo" onClick={() => setView('home')} style={{ cursor: 'pointer' }}>NEBULA EXPLORER</div>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <button onClick={() => setView('home')} style={{ background: view === 'home' ? 'var(--accent-color)' : 'transparent', border: '1px solid var(--glass-border)' }}>Home</button>
+          <button onClick={() => setView('help')} style={{ background: view === 'help' ? 'var(--accent-color)' : 'transparent', border: '1px solid var(--glass-border)' }}>Help</button>
+          <button onClick={() => setShowForm(true)}>Log Discovery</button>
+        </div>
       </nav>
 
       <main>
-        <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '3rem', margin: '0 0 1rem 0' }}>The Cosmos Awaits</h1>
-          <p style={{ color: '#aaa', fontSize: '1.2rem' }}>Discover and document celestial wonders across the galaxy.</p>
-        </header>
+        {view === 'home' ? (
+          <>
+            <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
+              <h1 style={{ fontSize: '3rem', margin: '0 0 1rem 0' }}>The Cosmos Awaits</h1>
+              <p style={{ color: '#aaa', fontSize: '1.2rem' }}>Discover and document celestial wonders across the galaxy.</p>
+            </header>
 
-        <div className="dashboard">
-          {bodies.map(body => (
-            <div key={body.id} className="card" onClick={() => setSelectedBody(body)}>
-              <span className="tag">{body.type}</span>
-              <h3>{body.name}</h3>
-              <p>{body.description}</p>
-              <div style={{ marginTop: '2rem', display: 'flex', gap: '0.5rem' }}>
-                <button style={{ flex: 1, background: 'rgba(255,255,255,0.1)' }}>Details</button>
-              </div>
+            <div className="dashboard">
+              {bodies.map(body => (
+                <div key={body.id} className="card" onClick={() => setSelectedBody(body)}>
+                  <span className="tag">{body.type}</span>
+                  <h3>{body.name}</h3>
+                  <p>{body.description}</p>
+                  <div style={{ marginTop: '2rem', display: 'flex', gap: '0.5rem' }}>
+                    <button style={{ flex: 1, background: 'rgba(255,255,255,0.1)' }}>Details</button>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        ) : (
+          <Help />
+        )}
       </main>
 
       {/* Detail Modal */}
