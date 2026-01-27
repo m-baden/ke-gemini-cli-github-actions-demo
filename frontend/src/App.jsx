@@ -18,7 +18,7 @@ function App() {
         } else {
           throw new Error('Fallback')
         }
-      } catch (err) {
+      } catch {
         setBodies([
           { id: 1, name: 'Andromeda', type: 'Galaxy', description: 'Our closest galactic neighbor.' },
           { id: 2, name: 'Kepler-186f', type: 'Planet', description: 'An Earth-sized planet in the habitable zone.' },
@@ -39,6 +39,8 @@ function App() {
     setShowForm(false)
     setFormData({ name: '', type: 'Planet', description: '' })
   }
+
+  if (loading) return <div style={{ color: 'white', padding: '2rem' }}>Loading star chart...</div>
 
   return (
     <>
@@ -82,6 +84,10 @@ function App() {
           ))}
         </div>
       </main>
+
+      <footer style={{ textAlign: 'center', padding: '2rem', color: '#666', borderTop: '1px solid rgba(255,255,255,0.1)', marginTop: '4rem' }}>
+        <p>© {new Date().getFullYear()} Nebula Explorer. All rights reserved.</p>
+      </footer>
 
       {/* Detail Modal */}
       {selectedBody && (
