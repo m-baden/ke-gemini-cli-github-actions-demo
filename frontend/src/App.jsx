@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
 import './index.css'
+import GalaxyMap from './GalaxyMap'
 
 function App() {
   const [bodies, setBodies] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedBody, setSelectedBody] = useState(null)
   const [showForm, setShowForm] = useState(false)
+  const [currentView, setCurrentView] = useState('dashboard') // 'dashboard' or 'map'
   const [formData, setFormData] = useState({ name: '', type: 'Planet', description: '' })
 
   useEffect(() => {
@@ -60,27 +62,53 @@ function App() {
 
       <nav>
         <div className="logo">NEBULA EXPLORER</div>
-        <button onClick={() => setShowForm(true)}>Log Discovery</button>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <button
+            style={{ background: currentView === 'dashboard' ? 'var(--accent-color)' : 'rgba(255,255,255,0.1)' }}
+            onClick={() => setCurrentView('dashboard')}
+          >
+            Dashboard
+          </button>
+          <button
+            style={{ background: currentView === 'map' ? 'var(--accent-color)' : 'rgba(255,255,255,0.1)' }}
+            onClick={() => setCurrentView('map')}
+          >
+            Galaxy Map
+          </button>
+          <button onClick={() => setShowForm(true)}>Log Discovery</button>
+        </div>
       </nav>
 
       <main>
-        <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
-          <h1 style={{ fontSize: '3rem', margin: '0 0 1rem 0' }}>The Cosmos Awaits</h1>
-          <p style={{ color: '#aaa', fontSize: '1.2rem' }}>Discover and document celestial wonders across the galaxy.</p>
-        </header>
+        {currentView === 'dashboard' ? (
+          <>
+            <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
+              <h1 style={{ fontSize: '3rem', margin: '0 0 1rem 0' }}>The Cosmos Awaits</h1>
+              <p style={{ color: '#aaa', fontSize: '1.2rem' }}>Discover and document celestial wonders across the galaxy.</p>
+            </header>
 
-        <div className="dashboard">
-          {bodies.map(body => (
-            <div key={body.id} className="card" onClick={() => setSelectedBody(body)}>
-              <span className="tag">{body.type}</span>
-              <h3>{body.name}</h3>
-              <p>{body.description}</p>
-              <div style={{ marginTop: '2rem', display: 'flex', gap: '0.5rem' }}>
-                <button style={{ flex: 1, background: 'rgba(255,255,255,0.1)' }}>Details</button>
-              </div>
+            <div className="dashboard">
+              {bodies.map(body => (
+                <div key={body.id} className="card" onClick={() => setSelectedBody(body)}>
+                  <span className="tag">{body.type}</span>
+                  <h3>{body.name}</h3>
+                  <p>{body.description}</p>
+                  <div style={{ marginTop: '2rem', display: 'flex', gap: '0.5rem' }}>
+                    <button style={{ flex: 1, background: 'rgba(255,255,255,0.1)' }}>Details</button>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        ) : (
+          <div className="view-container">
+            <header style={{ marginBottom: '3rem', textAlign: 'center' }}>
+              <h1 style={{ fontSize: '3rem', margin: '0 0 1rem 0' }}>Galaxy Cartography</h1>
+              <p style={{ color: '#aaa', fontSize: '1.2rem' }}>Interactive map of identified celestial bodies.</p>
+            </header>
+            <GalaxyMap />
+          </div>
+        )}
       </main>
 
       {/* Detail Modal */}
